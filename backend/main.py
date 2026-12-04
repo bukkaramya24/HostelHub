@@ -13,37 +13,28 @@ from hostels import router as hostels_router
 from bookings import router as bookings_router
 
 
-# Create database tables
 Base.metadata.create_all(bind=engine)
 
-
-# Create FastAPI application
 app = FastAPI(
     title="HostelHub API",
     description="Backend API for HostelHub",
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc",
-    openapi_url="/openapi.json"
+    version="1.0.0"
 )
 
-
-# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://localhost:5174",
         "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174"
+        "http://127.0.0.1:5174",
+        "https://hostel-hub-chi-sepia.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-
-# Register API routers
 app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(hostels_router)
