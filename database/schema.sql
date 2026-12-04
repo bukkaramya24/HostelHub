@@ -1,0 +1,2 @@
+-- Planned tables: users, hostels, rooms, vacancies, hostel_images, enquiries, favorites.
+-- SQL schema will be created in the database phase.
